@@ -1,16 +1,21 @@
-# React + Vite
+# Trading Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Supabase의 `trade_logs` 테이블에 저장된 거래 이력을 조회하는 React 화면입니다. 최근 50건을 기준으로 승률, 손익, 거래 상태 및 거래 목록을 표시합니다.
 
-Currently, two official plugins are available:
+## 실행
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+[.env.example](.env.example)의 항목에 맞춰 별도 테스트용 Supabase 프로젝트를 설정하세요. DB 접근 권한과 RLS 정책을 확인한 뒤 사용해야 합니다.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm run build
+npm run lint
+```
 
-## Expanding the ESLint configuration
+화면은 주문을 제출하는 기능이 아니라 거래 로그 조회에 사용됩니다. 표시되는 통계는 전체 계좌의 실적을 의미하지 않습니다.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+[상위 프로젝트](../README.md)
